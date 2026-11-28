@@ -326,7 +326,7 @@ A user-selected sort changes the order of the providers who pass Stage 1. It doe
 
 Groups are ordered by this same algorithm, not by an order of their own. A group is ranked as its host would be, with one input that belongs to the group itself. No formula, weight, threshold, multiplier value or tiebreaker changes; this section only says what each stage reads for a group.
 
-1. **Filter.** A group is shown only while it has at least one open session with a seat left that starts within the same 14-day window. Talk Now does not apply to groups.
+1. **Filter.** When the platform availability filter is enabled, a group is shown only while it has at least one open session with a seat left that starts within the same 14-day window. Talk Now does not apply to groups.
 2. **Tier.** The host's Verified status. Groups never have Talk Now, so a group with a Verified host is in Tier 2 and a group with a Not Verified host is in Tier 4.
 3. **Score.** Factor 1, Amount of Availability, counts the group's own open sessions in the 14-day window, with the same formula. Factors 2 to 5 (Experience, Credential Breadth, Client Reviews and Translation Enablement) are the host's. Translation Enablement is a ranking input only and is not a promise that a group session is translated.
 4. **Multiplier.** None. The Reliability multiplier applies only inside the Talk Now tiers.

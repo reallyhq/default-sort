@@ -20,11 +20,13 @@ Really Global's internal Confluence BRD is the product-requirements and approval
 
 Every marketplace must display results in some order. Without a disclosed rule, the database still creates an accidental and unstable order. Neutrality therefore does not mean randomness. It means that the same published, non-clinical rules apply consistently and that providers cannot buy placement.
 
-Default Sort runs in three stages:
+For individual providers, Default Sort runs in three stages:
 
 1. **Filter** — shows only otherwise-eligible providers who have a bookable calendar slot within 14 days or Talk Now active.
 2. **Tier** — groups visible providers by Verified status and current Talk Now availability.
 3. **Score** — orders providers within a tier using five base-score factors. The Talk Now Reliability multiplier applies only when active Talk Now providers are ordered against one another.
+
+[Therapy Groups and Support Groups](./Default-Sort-Algorithm-v3.4.md#therapy-groups-and-support-groups) use the same stages. The availability filter looks for an open seat in the next 35 days. Only the group’s own open sessions in the next 14 days count toward its availability score. The host supplies the Verified status and the other four factors. Talk Now does not apply.
 
 The Top Nav "Anyone available now" Talk Now option rings providers in this same order: Verified providers first, then by score, with no separate fairness algorithm and no randomness. Rings from that option count toward a provider's Reliability Score exactly like rings to a named provider.
 

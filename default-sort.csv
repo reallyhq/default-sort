@@ -1,5 +1,5 @@
 section,item,type,max_points_or_value,rule,source,notes
-metadata,algorithm_version,version,3.4,Approved pre-launch public specification,Default Sort BRD v2.5,Not yet running in production
+metadata,algorithm_version,version,3.4,Approved pre-launch public specification,Default Sort BRD,Not yet running in production
 pipeline,stage_1_filter,gate,required,Otherwise-eligible provider has at least one bookable slot in the next 14 days OR Talk Now active for the present hour,Calendar and Talk Now state,Provider is hidden when neither condition is true
 pipeline,tier_1,tier,1,Verified AND Talk Now active,Independent verification outcome and Talk Now state,Tier ordering always defeats within-tier score
 pipeline,tier_2,tier,2,Verified AND Talk Now inactive with calendar availability,Independent verification outcome and calendar,Tier ordering always defeats within-tier score
@@ -27,6 +27,11 @@ suspension,seven_day_pause,rule,2 misses,Two misses in a rolling seven-day windo
 suspension,thirty_day_pause,rule,5 incidents,Five incidents in 30 days triggers 30-day pause and Reliability Recertification,Talk Now incident history,No added 0.70 multiplier or 60-day recovery penalty
 tiebreaker,profile_updated_at,order,1,Descending: most recently updated profile first,Provider profile timestamp,Applied after final score within tier
 tiebreaker,provider_id,order,2,Ascending for deterministic stability,Provider ID,Applied after profile update timestamp
+surface,group_listing,gate,required,"When the availability filter is enabled, at least one open group session with a seat left must start in the next 35 days",Group sessions,Therapy Groups and Support Groups
+surface,group_tier,tier,required,Verified host gives Tier 2 and unverified host gives Tier 4,Host verification,No Talk Now or Reliability multiplier
+surface,group_availability,factor,20,Apply Factor 1 to open group sessions with seats left starting in the next 14 days,Group sessions,Exclude individual calendar slots
+surface,group_host_factors,score,required,Use host values for Factors 2 through 5,Host profile and reviews,Translation setting does not promise group translation
+surface,group_order,order,required,"Within tier by final_score descending, host profile_updated_at descending, then group ID ascending",Group and host,Next session date is not a tiebreaker
 surface,talk_now_fan_out_order,order,required,"Within the fan-out candidate pool: Tier 1 before Tier 3, then final_score descending, then profile_updated_at descending, then provider_id ascending; computed once when the fan-out starts",Default Sort tier and final_score,"No separate fairness algorithm, randomness, rotation, or last-call-time decay; with 9 or more Verified providers active, Not Verified providers will rarely be reached"
 surface,user_selected_sort,order,required,A user-selected sort changes the order of the providers who pass Stage 1. It does not change who passes Stage 1.,Approved Stage 1 clarification,Ordering changes; eligibility does not
 principle,no_paid_placement,control,required,"A Company pays for the independent verification process, not for placement. Payment does not guarantee Verified status. If independent verification is successfully completed, the resulting Verified status affects the Company’s default tier. Except for this disclosed effect of successful verification, no fee paid to Really Global affects ranking or purchases placement.",Provider Terms Appendix 3 Section C,The provider pays the applicable Verification Fee needed to cover the third-party verification and related processing costs.

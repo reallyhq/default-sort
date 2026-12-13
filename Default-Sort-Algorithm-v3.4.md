@@ -304,12 +304,13 @@ If translation were disabled, the base score would be 64.0 and the final score w
 
 ## Where Default Sort applies
 
-Default Sort applies when the platform displays a provider list without an explicit user-selected order, including:
+Default Sort applies when the platform displays a provider or group list without an explicit user-selected order, including:
 
 - provider directory and navigation pages;
 - specialty and location pages;
-- navigation-style search results where there is no relevance signal; and
-- the default Find Matches order before a client supplies matching preferences.
+- navigation-style search results where there is no relevance signal;
+- the default Find Matches order before a client supplies matching preferences; and
+- Therapy Groups and Support Groups listings, as described below.
 
 Default Sort does not run by itself when:
 
@@ -320,6 +321,18 @@ Default Sort does not run by itself when:
 For semantic search, tier order still dominates. Semantic relevance is the primary within-tier key, and Default Sort final score is the tiebreaker. The Stage 1 visibility filter is applied after retrieval because calendar availability and Talk Now state change too quickly to be treated as static search metadata.
 
 A user-selected sort changes the order of the providers who pass Stage 1. It does not change who passes Stage 1.
+
+### Therapy Groups and Support Groups
+
+Default Sort orders each group listing separately. Two groups with the same host can appear in different positions because each has its own schedule. When a listing shows several sessions of one group, those sessions appear in date order under that group.
+
+1. **Filter.** When the platform availability filter is enabled, an otherwise eligible group must have at least one open session with a seat left starting in the next **35 days** (five weeks). Full, cancelled, paused, archived, closed and expired sessions never count. Seat counts remain private. This filter controls which group cards appear and does not remove location pages. Individual providers keep their 14-day calendar window.
+2. **Tier.** Groups with Verified hosts enter Tier 2. Groups whose hosts lack Verified status enter Tier 4. Groups have no Talk Now option.
+3. **Score.** Factor 1 uses the same availability formula and counts only the group's own open sessions with seats left starting in the next **14 days**. The host's individual calendar does not count. Factors 2 through 5 use the host's experience, credential breadth, client reviews and translation setting. That setting affects ordering and does not promise translation during a group session.
+4. **Multiplier.** No Talk Now Reliability multiplier applies to groups.
+5. **Order within a tier.** Higher final scores come first. Ties go to the host with the most recently updated profile, then to the lower group ID.
+
+For example, a monthly group with its only open session in 28 days passes the availability filter and earns zero availability points. A group with its only open session in 36 days fails the filter. Neither group gains priority simply because its next session starts sooner.
 
 ### Talk Now "Anyone available now" fan-out
 
@@ -379,6 +392,8 @@ A Company pays for the independent verification process, not for placement. Paym
 
 ## Version history
 
+- **v3.4 group listing update, December 2026.** The group listing window expands from 14 to 35 days to accommodate monthly groups. Group availability scoring and individual provider calendar availability both stay at 14 days.
+- **v3.4 scope addition, November 2026.** Therapy Groups and Support Groups listings are ordered by Default Sort (see "Therapy Groups and Support Groups" under "Where Default Sort applies"), replacing a separate soonest-first group order. No factor, weight, point value, gate, tier, multiplier value, or tiebreaker changes.
 - **v3.4, October 2026.** Talk Now "Anyone available now" fan-out rings now count toward the Reliability Score exactly like rings to a named provider: Fast, On-Time, or Miss within the same 60-second window, with the same miss consequences, and counting toward the five-event history threshold. A ring stopped early creates no event. This reverses the v3.3 rule that fan-out non-answers were operational-only. Fan-out ring order now uses Default Sort order within the candidate pool (Tier 1 before Tier 3, then final_score, then tiebreakers), replacing the separate fan-out fairness logic, and the specification discloses that Not Verified providers will rarely be reached when 9 or more Verified providers are active. Verification wording is corrected: verification is performed by Certn, an independent third party, and paid for by the provider, and paying does not buy Verified status or position. No factor, weight, point value, gate, tier, multiplier value, or tiebreaker changes.
 - **v3.3 — August 2026.** Replaces record-count credential scoring with the approved Credential Breadth formula: three unweighted groups, counted once each, scored 0/10/15/20. Expands the Experience factor to every Therapist and Nurses & More permission status while preserving category-specific experience fields. Incorporates the corrected Talk Now-local Reliability model, neutral cold start, Review System population alignment, 97-language context, and truthful pre-launch status. Supersedes the unpublished v3.2 target.
 - **v3.1 — May 2026.** Added Real-Time Audio Translation Enablement as a fifth base-score factor, raising the base-score maximum from 80 to 90.

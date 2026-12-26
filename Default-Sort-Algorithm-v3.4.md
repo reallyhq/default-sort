@@ -50,6 +50,8 @@ The stages run in that order. Tier order always defeats within-tier score. A cli
 
 Default Sort runs only after a provider satisfies Really Global's applicable account, profile, connection, eligibility, and visibility requirements. Those requirements decide who may appear. Default Sort decides the order of providers who may appear.
 
+Those requirements are Really Global's provider visibility rules, not part of Default Sort. For example, a provider whose account was brought over from Really Global's earlier site may be scored at any profile setup step, but still appears in search and navigation only with a connected payment account and the Stage 1 availability below. Scoring a provider does not make them visible.
+
 An otherwise-eligible provider appears only if at least one of these conditions is true:
 
 - the provider has at least one bookable calendar slot within the next 14 days; or
@@ -392,6 +394,7 @@ A Company pays for the independent verification process, not for placement. Paym
 
 ## Version history
 
+- **v3.4 eligibility clarification, December 2026.** Stage 1 now states that the providers Default Sort scores follow Really Global's provider visibility rules, including accounts brought over from Really Global's earlier site, which may be scored at any profile setup step but appear only with a connected payment account and Stage 1 availability. No factor, weight, point value, gate, tier, multiplier value, or tiebreaker changes.
 - **v3.4 group listing update, December 2026.** The group listing window expands from 14 to 35 days to accommodate monthly groups. Group availability scoring and individual provider calendar availability both stay at 14 days.
 - **v3.4 scope addition, November 2026.** Therapy Groups and Support Groups listings are ordered by Default Sort (see "Therapy Groups and Support Groups" under "Where Default Sort applies"), replacing a separate soonest-first group order. No factor, weight, point value, gate, tier, multiplier value, or tiebreaker changes.
 - **v3.4, October 2026.** Talk Now "Anyone available now" fan-out rings now count toward the Reliability Score exactly like rings to a named provider: Fast, On-Time, or Miss within the same 60-second window, with the same miss consequences, and counting toward the five-event history threshold. A ring stopped early creates no event. This reverses the v3.3 rule that fan-out non-answers were operational-only. Fan-out ring order now uses Default Sort order within the candidate pool (Tier 1 before Tier 3, then final_score, then tiebreakers), replacing the separate fan-out fairness logic, and the specification discloses that Not Verified providers will rarely be reached when 9 or more Verified providers are active. Verification wording is corrected: verification is performed by Certn, an independent third party, and paid for by the provider, and paying does not buy Verified status or position. No factor, weight, point value, gate, tier, multiplier value, or tiebreaker changes.
